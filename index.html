@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>NP TRIPS ULTIMATE — SSRV Enterprises</title>
+<style>
+  :root {
+    --primary: #1D4ED8;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #64748B;
+    --border: #CBD5E1;
+    --light-blue: #EFF6FF;
+    --green: #15803D;
+    --green-bg: #DCFCE7;
+    --red: #B91C1C;
+    --red-bg: #FEE2E2;
+    --amber: #C2410C;
+    --amber-bg: #FFEDD5;
+    --shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  body.dark {
+    --bg: #0B1120;
+    --surface: #1E293B;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #334155;
+    --light-blue: #172554;
+    --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  body.theme-emerald { --primary: #047857; --light-blue: #ECFDF5; }
+  body.theme-indigo  { --primary: #4338CA; --light-blue: #EEF2FF; }
+  body.theme-crimson { --primary: #B91C1C; --light-blue: #FEF2F2; }
+  body.theme-amber   { --primary: #B45309; --light-blue: #FFFBEB; }
+  body.compact .card { padding: 10px; margin-bottom: 8px; }
+  body.compact input, body.compact select, body.compact textarea { padding: 7px 9px; font-size: 13px; }
+
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 86px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 65%, var(--primary) 100%);
+    color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 30;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo-badge {
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; overflow: hidden;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  header small { display: block; font-size: 11px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px; padding: 6px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700;
+  }
+  .mode-pill { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; text-transform: uppercase; }
+  .mode-ro { background: #FEF3C7; color: #92400E; }
+  .mode-rw { background: #DCFCE7; color: #166534; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .hero { background: linear-gradient(135deg, #0F172A, #1E3A8A 60%, var(--primary)); color: #fff; border: none; padding: 18px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hero .amount { font-size: 32px; font-weight: 800; margin: 8px 0 12px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; font-size: 11px; }
+  .hero-stats strong { display: block; font-size: 14px; margin-top: 2px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .metric-title { font-size: 10.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+  .metric-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
+  .green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); } .blue { color: var(--primary); }
+  body.dark .blue { color: #60A5FA; }
+  .muted { color: var(--muted); }
+
+  label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+    font-size: 14px; background: var(--surface); color: var(--text);
+  }
+  .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; margin-top: 10px; }
+  .btn-outline { background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary); padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-soft { background: var(--light-blue); color: var(--primary); border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-green { background: var(--green); color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-wa { background: #16A34A; color: #fff; border: none; padding: 8px 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .btn-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+  .badge { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 12px; display: inline-block; }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-blue { background: var(--light-blue); color: var(--primary); }
+
+  .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 12px; background: var(--bg); padding: 9px; border-radius: 9px; border: 1px solid var(--border); }
+  .chip-bar { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 4px; }
+  .chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .bar-row { margin-bottom: 8px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .bar-track { height: 8px; background: var(--bg); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 920px; }
+  th, td { border: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+  th { background: #0F172A; color: #fff; }
+  tfoot td { background: var(--light-blue); font-weight: 800; }
+
+  .nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; padding: 6px 4px 10px; z-index: 30;
+  }
+  .nav button {
+    background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px;
+  }
+  .nav button.active { color: var(--primary); }
+  .nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  /* Read-only UI lock (visual only; not server-enforced) */
+  body.read-only .edit-only { display: none !important; }
+
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60; align-items: center; justify-content: center; padding: 14px; }
+  .modal-bg.open { display: flex; }
+  .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; }
+  .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700; display: none; z-index: 70; }
+  .toast.show { display: block; }
+
+  @media (min-width: 900px) {
+    body { padding-left: 210px; padding-bottom: 24px; }
+    .nav { top: 0; bottom: 0; left: 0; right: auto; width: 210px; flex-direction: column; justify-content: flex-start; padding-top: 76px; gap: 6px; border-top: none; border-right: 1px solid var(--border); }
+    .nav button { flex-direction: row; justify-content: flex-start; gap: 10px; font-size: 13px; padding: 10px 14px; border-radius: 10px; }
+  }
+  @media print { header, .nav, .no-print, .toast { display: none !important; } body { padding: 0; background: #fff; color: #000; } }
+</style>
+</head>
+<body class="read-only">
+
+<header class="no-print">
+  <div class="brand">
+    <div class="logo-badge" id="logoBadge">NP</div>
+    <div>
+      <h1 id="brandTitle">NP TRIPS ULTIMATE</h1>
+      <small id="brandSubtitle">SSRV Enterprises &bull; Offline + View-Only Lock</small>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <span class="mode-pill mode-ro" id="modeBadge">View Only</span>
+    <button class="hdr-btn" onclick="openModal('searchModal')" title="Search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button class="hdr-btn edit-only" onclick="openAddTrip()" title="Add Trip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="hdr-btn" onclick="toggleLockModal()" title="Owner Lock / Unlock">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </button>
+    <button class="hdr-btn" onclick="toggleDark()" title="Theme">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M18.3 5.7l1.4-1.4"/></svg>
+    </button>
+    <button class="hdr-btn" onclick="showScreen('settings')" title="Settings">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<div class="container">
+  <!-- DASHBOARD -->
+  <section id="screen-dashboard" class="screen active">
+    <div id="docAlerts"></div>
+    <div class="card hero">
+      <div class="hero-top">
+        <span style="font-size:11px;font-weight:800;letter-spacing:.6px">NET PROFIT (INCOME &minus; EXPENSES)</span>
+        <select id="dashMonth" onchange="renderDashboard()" style="width:auto;padding:5px 8px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)"></select>
+      </div>
+      <div class="amount tabular" id="dProfit">&#8377;0</div>
+      <div class="hero-stats tabular">
+        <div>Vehicles<strong id="dVeh">0</strong></div>
+        <div>Trips<strong id="dTrips">0</strong></div>
+        <div>Halting Inc<strong id="dHalt">&#8377;0</strong></div>
+        <div>Pending<strong id="dPend">&#8377;0</strong></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card"><div class="metric-title">Total Billed</div><div class="metric-val blue tabular" id="dIncome">&#8377;0</div></div>
+      <div class="card"><div class="metric-title">Received</div><div class="metric-val green tabular" id="dRecv">&#8377;0</div></div>
+      <div class="card"><div class="metric-title">Pending (After Comm)</div><div class="metric-val amber tabular" id="dBal">&#8377;0</div></div>
+      <div class="card"><div class="metric-title">Total Expenses</div><div class="metric-val red tabular" id="dExp">&#8377;0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="metric-title" style="margin-bottom:8px">Expense Breakdown</div>
+      <div id="expBars"></div>
+    </div>
+
+    <div id="recentTrips"></div>
+  </section>
+
+  <!-- TRIPS -->
+  <section id="screen-trips" class="screen">
+    <div class="card">
+      <input id="tripSearch" placeholder="Search vehicle, customer, contact, route, notes..." oninput="renderTrips()">
+      <div class="chip-bar" id="tripChips">
+        <button class="chip active" data-f="ALL" onclick="setTripFilter('ALL')">All</button>
+        <button class="chip" data-f="PENDING" onclick="setTripFilter('PENDING')">Pending</button>
+        <button class="chip" data-f="PAID" onclick="setTripFilter('PAID')">Cleared</button>
+        <button class="chip" data-f="POD" onclick="setTripFilter('POD')">POD Pending</button>
+      </div>
+    </div>
+    <div id="tripsList"></div>
+  </section>
+
+  <!-- ADD / EDIT TRIP -->
+  <section id="screen-add" class="screen">
+    <div class="card">
+      <h2 id="tripFormTitle" style="margin:0 0 8px" class="blue">Add Trip</h2>
+      <input type="hidden" id="editTripId">
+      <div class="grid-2">
+        <div><label>Serial</label><input id="fSerial" readonly></div>
+        <div><label>Date *</label><input type="date" id="fDate"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Vehicle No *</label><input id="fVehicle" oninput="this.value=this.value.toUpperCase()" placeholder="TN87H4413"></div>
+        <div><label>Transport / Customer *</label><input id="fCustomer" placeholder="Caparo Group"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Contact No *</label><input id="fContact" placeholder="9840123456"></div>
+        <div><label>Driver</label><input id="fDriver" placeholder="Optional"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>From *</label><input id="fFrom" placeholder="Oragadam"></div>
+        <div><label>To *</label><input id="fTo" placeholder="Pune"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>KM</label><input type="number" id="fKm" value="0"></div>
+        <div><label>POD Status</label>
+          <select id="fPod"><option value="PENDING">PENDING</option><option value="RECEIVED">RECEIVED</option><option value="SUBMITTED">SUBMITTED</option></select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>Freight (&#8377;) *</label><input type="number" id="fFreight" value="0"></div>
+        <div><label>Halting Charges (&#8377;)</label><input type="number" id="fHalting" value="0"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Commission (&#8377;)</label><input type="number" id="fComm" value="0"></div>
+        <div><label>Diesel Litres</label><input type="number" id="fDieselL" value="0"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Diesel Amount (&#8377;)</label><input type="number" id="fDieselAmt" value="0"></div>
+        <div><label>Toll (&#8377;)</label><input type="number" id="fToll" value="0"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Vehicle Exp (&#8377;)</label><input type="number" id="fOther" value="0"></div>
+        <div><label>Due Date</label><input type="date" id="fDue"></div>
+      </div>
+      <label>Notes</label><textarea id="fNotes" rows="2"></textarea>
+      <button class="btn" onclick="saveTrip()">Save Trip</button>
+    </div>
+  </section>
+
+  <!-- FLEET & DOCS -->
+  <section id="screen-vehicles" class="screen">
+    <div class="card edit-only">
+      <h3 style="margin:0 0 8px" class="blue">Add Vehicle</h3>
+      <div class="grid-2">
+        <input id="vNum" placeholder="Vehicle No *" oninput="this.value=this.value.toUpperCase()">
+        <input id="vType" placeholder="Type (e.g. 32ft MXL)">
+      </div>
+      <button class="btn" onclick="addVehicle()">Add Vehicle</button>
+    </div>
+    <div id="vehiclesList"></div>
+  </section>
+
+  <!-- PENDING -->
+  <section id="screen-pending" class="screen">
+    <div class="card"><div class="metric-title">Total Receivable</div><div class="metric-val amber tabular" id="pTotal">&#8377;0</div></div>
+    <div id="pendingList"></div>
+  </section>
+
+  <!-- REPORTS (NO DRIVER SALARY COLUMN) -->
+  <section id="screen-reports" class="screen">
+    <div class="card no-print">
+      <div class="grid-2">
+        <input type="month" id="repMonth" onchange="renderReport()">
+        <select id="repVeh" onchange="renderReport()"><option value="ALL">All Vehicles</option></select>
+      </div>
+      <div class="btn-row">
+        <button class="btn-soft" onclick="exportCSV(false)">Month CSV</button>
+        <button class="btn-soft" onclick="exportCSV(true)">All CSV</button>
+        <button class="btn-outline" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px" class="blue">Trip Sheet Report</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>S.No</th><th>Date</th><th>Vehicle</th><th>Transport</th><th>Contact</th>
+              <th>From</th><th>To</th><th>Freight</th><th>Halting</th><th>Comm</th>
+              <th>Diesel L</th><th>Diesel &#8377;</th><th>Toll</th><th>Veh Exp</th>
+              <th>Received</th><th>Balance</th><th>Net Profit</th><th>POD</th>
+            </tr>
+          </thead>
+          <tbody id="repBody"></tbody>
+          <tfoot id="repFoot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS & CUSTOMISATION -->
+  <section id="screen-settings" class="screen">
+    <div class="card">
+      <h3 style="margin:0 0 8px" class="blue">Customisation &amp; Business Profile</h3>
+      <label>Company Name</label><input id="sCompany">
+      <label>Subtitle / Address</label><input id="sAddress">
+      <div class="grid-2">
+        <div><label>Phone</label><input id="sPhone"></div>
+        <div><label>UPI ID</label><input id="sUpi"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Theme Color</label>
+          <select id="sTheme">
+            <option value="">Royal Blue</option>
+            <option value="theme-emerald">Emerald</option>
+            <option value="theme-indigo">Indigo</option>
+            <option value="theme-crimson">Crimson</option>
+            <option value="theme-amber">Amber</option>
+          </select>
+        </div>
+        <div><label>Density</label>
+          <select id="sDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+        </div>
+      </div>
+      <label>Logo Image (PNG/JPG)</label><input type="file" accept="image/*" onchange="uploadLogo(event)">
+      <button class="btn edit-only" onclick="saveSettings()">Save Settings</button>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px" class="blue">Backup &amp; View-Only Lock</h3>
+      <div class="btn-row">
+        <button class="btn-soft" style="flex:1" onclick="exportBackup()">Export JSON</button>
+        <button class="btn-outline" style="flex:1" onclick="toggleLockModal()">Owner PIN Lock</button>
+      </div>
+      <label class="edit-only">Restore JSON Backup</label>
+      <input class="edit-only" type="file" accept=".json" onchange="importBackup(event)">
+    </div>
+  </section>
+</div>
+
+<!-- VEHICLE DOCS EDIT MODAL -->
+<div class="modal-bg" id="vehDocModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px" class="blue" id="vdTitle">Vehicle Documents &amp; Tracking</h3>
+    <input type="hidden" id="vdNum">
+    <div class="grid-2">
+      <div><label>Type</label><input id="vdType"></div>
+      <div><label>Driver / Owner</label><input id="vdOwner"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>RC No</label><input id="vdRcNo"></div>
+      <div><label>RC Expiry</label><input type="date" id="vdRcExp"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Insurance Expiry</label><input type="date" id="vdInsExp"></div>
+      <div><label>FC Expiry</label><input type="date" id="vdFcExp"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>PUC / Pollution Expiry</label><input type="date" id="vdPucExp"></div>
+      <div><label>Permit Expiry</label><input type="date" id="vdPermitExp"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Road Tax Expiry</label><input type="date" id="vdTaxExp"></div>
+      <div><label>GPS Device ID</label><input id="vdGpsId"></div>
+    </div>
+    <label>Live Tracking URL</label><input id="vdTrackUrl" placeholder="https://...">
+    <div class="btn-row">
+      <button class="btn edit-only" style="flex:1" onclick="saveVehicleDocs()">Save &amp; Update</button>
+      <button class="btn-outline" style="flex:1" onclick="closeModal('vehDocModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- OWNER PIN MODAL -->
+<div class="modal-bg" id="pinModal">
+  <div class="modal">
+    <h3 style="margin:0 0 6px" class="blue">Owner Access (Client-Side PIN)</h3>
+    <p class="muted" style="font-size:12px;margin:0 0 10px">Default PIN is <strong>1234</strong>. Note: PIN checks in a static HTML file only hide edit buttons in the browser&mdash;they do not enforce server security.</p>
+    <input type="password" id="pinInput" placeholder="Enter Owner PIN">
+    <div class="btn-row">
+      <button class="btn-green" style="flex:1" onclick="unlockOwner()">Unlock Edit</button>
+      <button class="btn-outline" style="flex:1" onclick="lockViewer()">Lock View-Only</button>
+      <button class="btn-soft" onclick="closeModal('pinModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-bg" id="searchModal">
+  <div class="modal">
+    <h3 style="margin:0 0 8px" class="blue">Global Search</h3>
+    <input id="gSearch" placeholder="Search trips or vehicles..." oninput="runSearch()">
+    <div id="gResults" style="margin-top:10px"></div>
+    <button class="btn-outline" style="width:100%;margin-top:10px" onclick="closeModal('searchModal')">Close</button>
+  </div>
+</div>
+
+<nav class="nav no-print">
+  <button class="active" data-s="dashboard" onclick="showScreen('dashboard')">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Home
+  </button>
+  <button data-s="trips" onclick="showScreen('trips')">
+    <svg viewBox="0 0 24 24"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>Trips
+  </button>
+  <button class="edit-only" data-s="add" onclick="openAddTrip()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add
+  </button>
+  <button data-s="vehicles" onclick="showScreen('vehicles')">
+    <svg viewBox="0 0 24 24"><path d="M3 17h18M5 17V7h11v10M16 11h3l2 3v3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="18.5" cy="17.5" r="2"/></svg>Fleet
+  </button>
+  <button data-s="pending" onclick="showScreen('pending')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pending
+  </button>
+  <button data-s="reports" onclick="showScreen('reports')">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Reports
+  </button>
+</nav>
+
+<script>
+const STORAGE_KEY = 'np_trips_v1';
+let isOwner = false;
+let tripFilter = 'ALL';
+
+const defaultState = () => ({
+  settings: { company: 'NP TRIPS ULTIMATE', address: 'SSRV Enterprises • Oragadam', phone: '', upi: '', theme: '', density: 'comfortable', logoImg: '', pin: '1234' },
+  vehicles: [],
+  trips: []
+});
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed, settings: { ...defaultState().settings, ...(parsed.settings || {}) } };
+  } catch { return defaultState(); }
+}
+
+let state = loadState();
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (window.indexedDB) {
+    const req = indexedDB.open('np_trips_idb', 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore('kv');
+    req.onsuccess = e => {
+      const tx = e.target.result.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(state, 'main');
+    };
+  }
+}
+
+const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const curMonth = () => today().slice(0, 7);
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function applyCustomisation() {
+  const s = state.settings;
+  document.getElementById('brandTitle').textContent = s.company || 'NP TRIPS ULTIMATE';
+  document.getElementById('brandSubtitle').textContent = s.address || 'SSRV Enterprises';
+  const badge = document.getElementById('logoBadge');
+  badge.innerHTML = s.logoImg ? `<img src="${s.logoImg}" style="width:100%;height:100%;object-fit:cover">` : 'NP';
+  document.body.classList.remove('theme-emerald','theme-indigo','theme-crimson','theme-amber');
+  if (s.theme) document.body.classList.add(s.theme);
+  document.body.classList.toggle('compact', s.density === 'compact');
+  document.body.classList.toggle('read-only', !isOwner);
+  const mb = document.getElementById('modeBadge');
+  mb.textContent = isOwner ? 'Owner Edit' : 'View Only';
+  mb.className = 'mode-pill ' + (isOwner ? 'mode-rw' : 'mode-ro');
+}
+
+function toggleLockModal() { document.getElementById('pinInput').value = ''; openModal('pinModal'); }
+function unlockOwner() {
+  const pin = document.getElementById('pinInput').value.trim();
+  if (pin === (state.settings.pin || '1234')) {
+    isOwner = true; applyCustomisation(); closeModal('pinModal'); toast('Owner edit unlocked');
+  } else toast('Incorrect PIN');
+}
+function lockViewer() {
+  isOwner = false; applyCustomisation(); closeModal('pinModal');
+  if (document.getElementById('screen-add').classList.contains('active')) showScreen('dashboard');
+  toast('Switched to View-Only');
+}
+
+function toggleDark() { document.body.classList.toggle('dark'); }
+
+function showScreen(name) {
+  if (name === 'add' && !isOwner) { toggleLockModal(); return; }
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.s === name));
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'trips') renderTrips();
+  if (name === 'vehicles') renderVehicles();
+  if (name === 'pending') renderPending();
+  if (name === 'reports') {
+    if (!document.getElementById('repMonth').value) document.getElementById('repMonth').value = curMonth();
+    const rv = document.getElementById('repVeh');
+    rv.innerHTML = '<option value="ALL">All Vehicles</option>' + state.vehicles.map(v => `<option value="${esc(v.number)}">${esc(v.number)}</option>`).join('');
+    renderReport();
+  }
+  if (name === 'settings') {
+    const s = state.settings;
+    document.getElementById('sCompany').value = s.company;
+    document.getElementById('sAddress').value = s.address;
+    document.getElementById('sPhone').value = s.phone;
+    document.getElementById('sUpi').value = s.upi;
+    document.getElementById('sTheme').value = s.theme;
+    document.getElementById('sDensity').value = s.density;
+  }
+}
+
+const billOf = t => (Number(t.freight) || 0) + (Number(t.halting) || 0);
+const expOf  = t => (Number(t.comm) || 0) + (Number(t.dieselAmt) || 0) + (Number(t.toll) || 0) + (Number(t.other) || 0);
+const recvOf = t => (t.payments || []).reduce((a, p) => a + (Number(p.amount) || 0), 0);
+const balOf  = t => Math.max(0, billOf(t) - (Number(t.comm) || 0) - recvOf(t));
+const netOf  = t => billOf(t) - expOf(t);
+
+function renderDashboard() {
+  const sel = document.getElementById('dashMonth');
+  const months = [...new Set([curMonth(), ...state.trips.map(t => (t.date || '').slice(0, 7)).filter(Boolean)])].sort().reverse();
+  const prev = sel.value || curMonth();
+  sel.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join('') + '<option value="ALL">All Time</option>';
+  sel.value = months.includes(prev) || prev === 'ALL' ? prev : curMonth();
+
+  const list = sel.value === 'ALL' ? state.trips : state.trips.filter(t => (t.date || '').startsWith(sel.value));
+  const inc = list.reduce((a, t) => a + billOf(t), 0);
+  const halt = list.reduce((a, t) => a + (Number(t.halting) || 0), 0);
+  const recv = list.reduce((a, t) => a + recvOf(t), 0);
+  const bal = list.reduce((a, t) => a + balOf(t), 0);
+  const exp = list.reduce((a, t) => a + expOf(t), 0);
+
+  document.getElementById('dProfit').textContent = inr(inc - exp);
+  document.getElementById('dVeh').textContent = state.vehicles.length;
+  document.getElementById('dTrips').textContent = list.length;
+  document.getElementById('dHalt').textContent = inr(halt);
+  document.getElementById('dPend').textContent = inr(bal);
+  document.getElementById('dIncome').textContent = inr(inc);
+  document.getElementById('dRecv').textContent = inr(recv);
+  document.getElementById('dBal').textContent = inr(bal);
+  document.getElementById('dExp').textContent = inr(exp);
+
+  const cats = [
+    ['Diesel', list.reduce((a, t) => a + (Number(t.dieselAmt) || 0), 0), '#DC2626'],
+    ['Commission', list.reduce((a, t) => a + (Number(t.comm) || 0), 0), '#EA580C'],
+    ['Toll', list.reduce((a, t) => a + (Number(t.toll) || 0), 0), '#2563EB'],
+    ['Vehicle Exp', list.reduce((a, t) => a + (Number(t.other) || 0), 0), '#0D9488']
+  ];
+  document.getElementById('expBars').innerHTML = cats.map(([l, v, c]) => {
+    const pct = exp ? Math.round((v / exp) * 100) : 0;
+    return `<div class="bar-row"><div class="bar-label"><span>${l}</span><span>${inr(v)} (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c}"></div></div></div>`;
+  }).join('');
+
+  const alerts = [];
+  state.vehicles.forEach(v => {
+    const docs = v.docs || {};
+    [['RC', docs.rcExp], ['INS', docs.insExp], ['FC', docs.fcExp], ['PUC', docs.pucExp], ['Permit', docs.permitExp], ['Tax', docs.taxExp]].forEach(([k, d]) => {
+      if (!d) return;
+      const days = Math.floor((new Date(d) - new Date(today())) / 86400000);
+      if (days <= 30) alerts.push(`${v.number} ${k} (${days < 0 ? 'Expired' : days + 'd'})`);
+    });
+  });
+  document.getElementById('docAlerts').innerHTML = alerts.length
+    ? `<div class="card" style="background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:12.5px">Compliance Alerts: ${esc(alerts.join(' • '))}</div>`
+    : '';
+
+  document.getElementById('recentTrips').innerHTML = list.slice(0, 4).map(t => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><strong class="blue">#${t.serial} • ${esc(t.vehicle)}</strong><span class="badge ${balOf(t)>0?'badge-amber':'badge-green'}">${balOf(t)>0?'Bal '+inr(balOf(t)):'Cleared'}</span></div>
+      <div style="font-size:12.5px;margin-top:4px">${esc(t.customer)} • ${esc(t.from)} → ${esc(t.to)}</div>
+      <div class="muted" style="font-size:11.5px">${esc(t.date)} • Net: ${inr(netOf(t))}</div>
+    </div>`).join('') || '<div class="card muted">No trips yet.</div>';
+}
+
+function openAddTrip(id = null) {
+  if (!isOwner) { toggleLockModal(); return; }
+  const t = id ? state.trips.find(x => x.id === id) : null;
+  document.getElementById('tripFormTitle').textContent = t ? 'Edit Trip' : 'Add Trip';
+  document.getElementById('editTripId').value = t ? t.id : '';
+  document.getElementById('fSerial').value = t ? t.serial : (state.trips.reduce((m, x) => Math.max(m, Number(x.serial) || 0), 0) + 1);
+  document.getElementById('fDate').value = t ? t.date : today();
+  document.getElementById('fVehicle').value = t ? t.vehicle : '';
+  document.getElementById('fCustomer').value = t ? t.customer : '';
+  document.getElementById('fContact').value = t ? t.contact : '';
+  document.getElementById('fDriver').value = t ? (t.driver || '') : '';
+  document.getElementById('fFrom').value = t ? t.from : '';
+  document.getElementById('fTo').value = t ? t.to : '';
+  document.getElementById('fKm').value = t ? (t.km || 0) : 0;
+  document.getElementById('fPod').value = t ? (t.pod || 'PENDING') : 'PENDING';
+  document.getElementById('fFreight').value = t ? t.freight : 0;
+  document.getElementById('fHalting').value = t ? (t.halting || 0) : 0;
+  document.getElementById('fComm').value = t ? (t.comm || 0) : 0;
+  document.getElementById('fDieselL').value = t ? (t.dieselL || 0) : 0;
+  document.getElementById('fDieselAmt').value = t ? (t.dieselAmt || 0) : 0;
+  document.getElementById('fToll').value = t ? (t.toll || 0) : 0;
+  document.getElementById('fOther').value = t ? (t.other || 0) : 0;
+  document.getElementById('fDue').value = t ? (t.dueDate || today()) : today();
+  document.getElementById('fNotes').value = t ? (t.notes || '') : '';
+  showScreen('add');
+}
+
+function saveTrip() {
+  if (!isOwner) { toggleLockModal(); return; }
+  const id = document.getElementById('editTripId').value;
+  const vehicle = document.getElementById('fVehicle').value.trim().toUpperCase();
+  const customer = document.getElementById('fCustomer').value.trim();
+  const contact = document.getElementById('fContact').value.trim();
+  const from = document.getElementById('fFrom').value.trim();
+  const to = document.getElementById('fTo').value.trim();
+  const freight = Number(document.getElementById('fFreight').value);
+  if (!vehicle || !customer || !contact || !from || !to || freight <= 0) { alert('Fill required fields & freight > 0'); return; }
+  if (!state.vehicles.some(v => v.number === vehicle)) state.vehicles.push({ number: vehicle, type: '', owner: '', docs: {} });
+  const row = {
+    id: id || ('t' + Date.now()),
+    serial: Number(document.getElementById('fSerial').value),
+    date: document.getElementById('fDate').value || today(),
+    vehicle, customer, contact,
+    driver: document.getElementById('fDriver').value.trim(),
+    from, to,
+    km: Number(document.getElementById('fKm').value) || 0,
+    pod: document.getElementById('fPod').value,
+    freight,
+    halting: Number(document.getElementById('fHalting').value) || 0,
+    comm: Number(document.getElementById('fComm').value) || 0,
+    dieselL: Number(document.getElementById('fDieselL').value) || 0,
+    dieselAmt: Number(document.getElementById('fDieselAmt').value) || 0,
+    toll: Number(document.getElementById('fToll').value) || 0,
+    other: Number(document.getElementById('fOther').value) || 0,
+    dueDate: document.getElementById('fDue').value || today(),
+    notes: document.getElementById('fNotes').value.trim(),
+    payments: id ? (state.trips.find(x => x.id === id)?.payments || []) : []
+  };
+  if (id) state.trips = state.trips.map(x => x.id === id ? row : x);
+  else state.trips.unshift(row);
+  saveState(); toast('Trip saved'); showScreen('trips');
+}
+
+function setTripFilter(f) {
+  tripFilter = f;
+  document.querySelectorAll('#tripChips .chip').forEach(c => c.classList.toggle('active', c.dataset.f === f));
+  renderTrips();
+}
+
+function renderTrips() {
+  const q = document.getElementById('tripSearch').value.trim().toLowerCase();
+  const list = state.trips.filter(t => {
+    const hay = `${t.vehicle} ${t.customer} ${t.contact} ${t.from} ${t.to} ${t.notes || ''}`.toLowerCase();
+    const okF = tripFilter === 'ALL' || (tripFilter === 'PENDING' && balOf(t) > 0) || (tripFilter === 'PAID' && balOf(t) === 0) || (tripFilter === 'POD' && t.pod === 'PENDING');
+    return okF && (!q || hay.includes(q));
+  });
+  document.getElementById('tripsList').innerHTML = list.map(t => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><strong class="blue">#${t.serial} • ${esc(t.vehicle)}</strong><span class="badge ${balOf(t)>0?'badge-amber':'badge-green'}">${balOf(t)>0?'Bal '+inr(balOf(t)):'Cleared'}</span></div>
+      <div style="font-weight:700;margin-top:4px">${esc(t.from)} → ${esc(t.to)}</div>
+      <div class="muted" style="font-size:12px">${esc(t.customer)} • ${esc(t.contact)} • ${esc(t.date)}</div>
+      <div class="mini-grid tabular">
+        <div>Bill: <strong>${inr(billOf(t))}</strong></div>
+        <div>Recv: <strong class="green">${inr(recvOf(t))}</strong></div>
+        <div>Pending: <strong class="amber">${inr(balOf(t))}</strong></div>
+        <div>Net: <strong>${inr(netOf(t))}</strong></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-wa" onclick="shareWA('${t.id}')">WA</button>
+        <button class="btn-outline edit-only" onclick="openAddTrip('${t.id}')">Edit</button>
+        <button class="btn-danger edit-only" onclick="delTrip('${t.id}')">Del</button>
+      </div>
+    </div>`).join('') || '<div class="card muted">No trips match.</div>';
+}
+
+function delTrip(id) {
+  if (!isOwner || !confirm('Delete trip?')) return;
+  state.trips = state.trips.filter(t => t.id !== id);
+  saveState(); renderTrips(); toast('Deleted');
+}
+
+function shareWA(id) {
+  const t = state.trips.find(x => x.id === id);
+  if (!t) return;
+  const txt = `*${state.settings.company}*
+Vehicle: ${t.vehicle}
+Route: ${t.from} → ${t.to}
+Bill: ${inr(billOf(t))}
+Received: ${inr(recvOf(t))}
+Pending: ${inr(balOf(t))}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function addVehicle() {
+  if (!isOwner) { toggleLockModal(); return; }
+  const number = document.getElementById('vNum').value.trim().toUpperCase();
+  if (!number) return;
+  if (state.vehicles.some(v => v.number === number)) { alert('Vehicle exists'); return; }
+  state.vehicles.push({ number, type: document.getElementById('vType').value.trim(), owner: '', docs: { updatedAt: today() } });
+  document.getElementById('vNum').value = ''; document.getElementById('vType').value = '';
+  saveState(); renderVehicles(); toast('Vehicle added');
+}
+
+function renderVehicles() {
+  document.getElementById('vehiclesList').innerHTML = state.vehicles.map(v => {
+    const d = v.docs || {};
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><strong class="blue">${esc(v.number)}</strong><div class="muted" style="font-size:12px">${esc(v.type || '')} ${v.owner ? '• ' + esc(v.owner) : ''}</div></div>
+        <div style="display:flex;gap:6px">
+          ${d.trackUrl ? `<a class="btn-soft" style="text-decoration:none" href="${esc(d.trackUrl)}" target="_blank">Track</a>` : ''}
+          <button class="btn-outline edit-only" onclick="openVehDocs('${esc(v.number)}')">Edit Docs</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <span class="badge badge-blue">RC: ${esc(d.rcExp || '-')}</span>
+        <span class="badge badge-blue">INS: ${esc(d.insExp || '-')}</span>
+        <span class="badge badge-blue">FC: ${esc(d.fcExp || '-')}</span>
+        <span class="badge badge-blue">PUC: ${esc(d.pucExp || '-')}</span>
+        <span class="badge badge-blue">Permit: ${esc(d.permitExp || '-')}</span>
+        <span class="badge badge-blue">Tax: ${esc(d.taxExp || '-')}</span>
+      </div>
+      ${d.updatedAt ? `<div class="muted" style="font-size:11px;margin-top:6px">Updated: ${esc(d.updatedAt)}</div>` : ''}
+    </div>`;
+  }).join('') || '<div class="card muted">No vehicles added.</div>';
+}
+
+function openVehDocs(num) {
+  if (!isOwner) { toggleLockModal(); return; }
+  const v = state.vehicles.find(x => x.number === num);
+  if (!v) return;
+  const d = v.docs || {};
+  document.getElementById('vdTitle').textContent = `${v.number} — Docs & Tracking`;
+  document.getElementById('vdNum').value = v.number;
+  document.getElementById('vdType').value = v.type || '';
+  document.getElementById('vdOwner').value = v.owner || '';
+  document.getElementById('vdRcNo').value = d.rcNo || '';
+  document.getElementById('vdRcExp').value = d.rcExp || '';
+  document.getElementById('vdInsExp').value = d.insExp || '';
+  document.getElementById('vdFcExp').value = d.fcExp || '';
+  document.getElementById('vdPucExp').value = d.pucExp || '';
+  document.getElementById('vdPermitExp').value = d.permitExp || '';
+  document.getElementById('vdTaxExp').value = d.taxExp || '';
+  document.getElementById('vdGpsId').value = d.gpsId || '';
+  document.getElementById('vdTrackUrl').value = d.trackUrl || '';
+  openModal('vehDocModal');
+}
+
+function saveVehicleDocs() {
+  if (!isOwner) return;
+  const num = document.getElementById('vdNum').value;
+  const v = state.vehicles.find(x => x.number === num);
+  if (!v) return;
+  v.type = document.getElementById('vdType').value.trim();
+  v.owner = document.getElementById('vdOwner').value.trim();
+  v.docs = {
+    rcNo: document.getElementById('vdRcNo').value.trim(),
+    rcExp: document.getElementById('vdRcExp').value,
+    insExp: document.getElementById('vdInsExp').value,
+    fcExp: document.getElementById('vdFcExp').value,
+    pucExp: document.getElementById('vdPucExp').value,
+    permitExp: document.getElementById('vdPermitExp').value,
+    taxExp: document.getElementById('vdTaxExp').value,
+    gpsId: document.getElementById('vdGpsId').value.trim(),
+    trackUrl: document.getElementById('vdTrackUrl').value.trim(),
+    updatedAt: today()
+  };
+  saveState(); closeModal('vehDocModal'); renderVehicles(); toast('Vehicle docs updated');
+}
+
+function renderPending() {
+  const list = state.trips.filter(t => balOf(t) > 0);
+  document.getElementById('pTotal').textContent = inr(list.reduce((a, t) => a + balOf(t), 0));
+  document.getElementById('pendingList').innerHTML = list.map(t => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><strong>${esc(t.customer)}</strong><strong class="amber">${inr(balOf(t))}</strong></div>
+      <div class="muted" style="font-size:12px">${esc(t.vehicle)} • ${esc(t.from)} → ${esc(t.to)} • Due ${esc(t.dueDate || '-')}</div>
+    </div>`).join('') || '<div class="card muted">All payments cleared.</div>';
+}
+
+function renderReport() {
+  const m = document.getElementById('repMonth').value || curMonth();
+  const v = document.getElementById('repVeh').value || 'ALL';
+  const rows = state.trips.filter(t => (t.date || '').startsWith(m) && (v === 'ALL' || t.vehicle === v));
+  let tF=0,tH=0,tC=0,tDL=0,tDA=0,tT=0,tO=0,tR=0,tB=0,tN=0;
+  document.getElementById('repBody').innerHTML = rows.map(t => {
+    const f=Number(t.freight)||0, h=Number(t.halting)||0, c=Number(t.comm)||0, dl=Number(t.dieselL)||0, da=Number(t.dieselAmt)||0, tl=Number(t.toll)||0, o=Number(t.other)||0, r=recvOf(t), b=balOf(t), n=netOf(t);
+    tF+=f; tH+=h; tC+=c; tDL+=dl; tDA+=da; tT+=tl; tO+=o; tR+=r; tB+=b; tN+=n;
+    return `<tr><td>${t.serial}</td><td>${esc(t.date)}</td><td>${esc(t.vehicle)}</td><td>${esc(t.customer)}</td><td>${esc(t.contact)}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td>${inr(f)}</td><td>${inr(h)}</td><td>${inr(c)}</td><td>${dl}</td><td>${inr(da)}</td><td>${inr(tl)}</td><td>${inr(o)}</td><td>${inr(r)}</td><td>${inr(b)}</td><td>${inr(n)}</td><td>${esc(t.pod)}</td></tr>`;
+  }).join('');
+  document.getElementById('repFoot').innerHTML = `<tr><td colspan="7">TOTAL (${rows.length})</td><td>${inr(tF)}</td><td>${inr(tH)}</td><td>${inr(tC)}</td><td>${tDL}</td><td>${inr(tDA)}</td><td>${inr(tT)}</td><td>${inr(tO)}</td><td>${inr(tR)}</td><td>${inr(tB)}</td><td>${inr(tN)}</td><td></td></tr>`;
+}
+
+function exportCSV(all) {
+  const m = document.getElementById('repMonth').value || curMonth();
+  const rows = all ? state.trips : state.trips.filter(t => (t.date || '').startsWith(m));
+  const headers = ['S.No','Date','Vehicle','Transport','Contact','From','To','Freight','Halting','Comm','Diesel L','Diesel Amt','Toll','Veh Exp','Received','Balance','Net Profit','POD'];
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = [headers.join(',')].concat(rows.map(t => [t.serial,t.date,t.vehicle,t.customer,t.contact,t.from,t.to,t.freight||0,t.halting||0,t.comm||0,t.dieselL||0,t.dieselAmt||0,t.toll||0,t.other||0,recvOf(t),balOf(t),netOf(t),t.pod].map(q).join(','))).join('
+');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = `NP_TRIPS_${all ? 'ALL' : m}.csv`;
+  a.click();
+}
+
+function saveSettings() {
+  if (!isOwner) return;
+  state.settings = {
+    ...state.settings,
+    company: document.getElementById('sCompany').value.trim() || 'NP TRIPS ULTIMATE',
+    address: document.getElementById('sAddress').value.trim(),
+    phone: document.getElementById('sPhone').value.trim(),
+    upi: document.getElementById('sUpi').value.trim(),
+    theme: document.getElementById('sTheme').value,
+    density: document.getElementById('sDensity').value
+  };
+  saveState(); applyCustomisation(); toast('Settings saved');
+}
+
+function uploadLogo(e) {
+  if (!isOwner) return;
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { state.settings.logoImg = r.result; saveState(); applyCustomisation(); };
+  r.readAsDataURL(f);
+}
+
+function exportBackup() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `np_trips_backup_${today()}.json`;
+  a.click();
+}
+
+function importBackup(e) {
+  if (!isOwner) return;
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { state = { ...defaultState(), ...JSON.parse(r.result) }; saveState(); applyCustomisation(); renderDashboard(); toast('Backup restored'); }
+    catch { alert('Invalid JSON'); }
+  };
+  r.readAsText(f);
+}
+
+function runSearch() {
+  const q = document.getElementById('gSearch').value.trim().toLowerCase();
+  const hits = state.trips.filter(t => `${t.vehicle} ${t.customer} ${t.from} ${t.to}`.toLowerCase().includes(q));
+  document.getElementById('gResults').innerHTML = hits.slice(0, 12).map(t => `<div class="card" style="padding:8px"><strong>#${t.serial} ${esc(t.vehicle)}</strong> • ${esc(t.customer)} (${inr(balOf(t))})</div>`).join('') || '<div class="muted">No matches</div>';
+}
+
+applyCustomisation();
+renderDashboard();
+</script>
+</body>
+</html>
